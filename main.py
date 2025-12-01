@@ -1049,7 +1049,7 @@ class MainWindow(QMainWindow):
 
         if snapshot_path and os.path.exists(snapshot_path):
             excel_image = Image(snapshot_path)
-            sheet.add_image(excel_image, "A30")
+            sheet.add_image(excel_image, "H2")
 
         metadata = [
             ("Image", record.image_name),
