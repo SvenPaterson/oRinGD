@@ -118,6 +118,7 @@ python main.py --debug-layout
 - Session metadata captures the RDMS number, project name, technician, and generated project code (`RT-XXXX_Project_YYYYMMDD`).
 - A schema and app version are written into every file; newer files cannot be opened by older builds to avoid compatibility issues.
 - Reload a saved session by choosing **Load Existing Session** at startup and pointing to the `.orngd` file.
+- The app automatically saves the `.orngd` whenever you finalize a new analysis, delete an entry from the Session Summary tab, or exit the application.
 
 ## Testing (Developers)
 
