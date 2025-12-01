@@ -1049,7 +1049,7 @@ class MainWindow(QMainWindow):
 
         if snapshot_path and os.path.exists(snapshot_path):
             excel_image = Image(snapshot_path)
-            sheet.add_image(excel_image, "A1")
+            sheet.add_image(excel_image, "A30")
 
         metadata = [
             ("Image", record.image_name),
@@ -1060,17 +1060,16 @@ class MainWindow(QMainWindow):
             ("Result", record.result),
         ]
 
-        # Shift metadata block from B2 to O2
+        # Place metadata and tables starting at A1 so they appear above the image
         for offset, (label, value) in enumerate(metadata, start=2):
-            sheet.cell(row=offset, column=15, value=label)   # O
-            sheet.cell(row=offset, column=16, value=value)  # P
+            sheet.cell(row=offset, column=1, value=label)   # A
+            sheet.cell(row=offset, column=2, value=value)  # B
 
-        # Shift rating table down so it starts at O9 instead of L2
         rating_start_row = 9
         crack_table_start_row = 23
 
-        self._write_rating_table_to_sheet(sheet, record, start_row=rating_start_row, start_col=15)
-        self._write_crack_table_to_sheet(sheet, record, start_row=crack_table_start_row, start_col=15)
+        self._write_rating_table_to_sheet(sheet, record, start_row=rating_start_row, start_col=1)
+        self._write_crack_table_to_sheet(sheet, record, start_row=crack_table_start_row, start_col=1)
 
     def _make_unique_sheet_title(self, workbook: Workbook, base_title: str) -> str:
         invalid_chars = set('[]:*?/\\')
